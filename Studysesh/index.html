@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>StudySpace 💜</h2>
+
+        <nav>
+            <a href="#" class="active">🏠 Dashboard</a>
+            <a href="#tasks">📝 My Tasks</a>
+            <a href="#timer">⏱ Study Timer</a>
+            <a href="#subjects">📚 My Subjects</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>✨ Keep going!</p>
+            <small>Small steps, big dreams.</small>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <p class="date">YOUR PERSONAL STUDY SPACE</p>
+                <h1>Hello, Student! 👋</h1>
+                <p>Ready to make today productive?</p>
+            </div>
+
+            <div class="profile">🎓</div>
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>📚</span>
+                <h2>0</h2>
+                <p>Tasks Completed</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⏰</span>
+                <h2>0 hrs</h2>
+                <p>Study Time</p>
+            </div>
+
+            <div class="stat-card">
+                <span>🎯</span>
+                <h2>0%</h2>
+                <p>Daily Progress</p>
+            </div>
+
+        </section>
+
+
+        <!-- TASKS AND TIMER -->
+        <section class="content-grid">
+
+            <!-- TASKS -->
+            <div class="panel" id="tasks">
+
+                <h2>📝 My Tasks</h2>
+                <p>What do you need to finish today?</p>
+
+                <div class="task-input">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter a new task..."
+                    >
+
+                    <button onclick="addTask()">+</button>
+                </div>
+
+                <ul id="taskList"></ul>
+
+            </div>
+
+
+            <!-- TIMER -->
+            <div class="panel timer-panel" id="timer">
+
+                <h2>⏱ Focus Time</h2>
+                <p>Time to concentrate!</p>
+
+                <div id="timerDisplay">25:00</div>
+
+                <div class="timer-buttons">
+                    <button onclick="startTimer()">Start</button>
+                    <button onclick="pauseTimer()" class="pause">Pause</button>
+                    <button onclick="resetTimer()" class="reset">Reset</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECT PROGRESS -->
+        <section class="panel subjects" id="subjects">
+
+            <h2>📚 My Learning Journey</h2>
+            <p>Every small step counts. Keep learning!</p>
+
+
+            <!-- OVERALL PROGRESS -->
+            <div class="overall-progress">
+
+                <h3>
+                    Overall Progress:
+                    <span id="overallProgress">0%</span>
+                </h3>
+
+                <div class="progress">
+                    <div id="overallBar" style="width: 0%"></div>
+                </div>
+
+            </div>
+
+
+            <!-- DAA -->
+            <div class="subject">
+
+                <div class="subject-heading">
+                    <span>Design and Analysis of Algorithms</span>
+                    <span id="daaValue">0%</span>
+                </div>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value="0"
+                    id="daaSlider"
+                    oninput="updateSubject('daa')"
+                >
+
+                <div class="progress">
+                    <div id="daaBar" style="width: 0%"></div>
+                </div>
+
+            </div>
+
+
+            <!-- DSA -->
+            <div class="subject">
+
+                <div class="subject-heading">
+                    <span>Data Structures</span>
+                    <span id="dsaValue">0%</span>
+                </div>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value="0"
+                    id="dsaSlider"
+                    oninput="updateSubject('dsa')"
+                >
+
+                <div class="progress">
+                    <div id="dsaBar" style="width: 0%"></div>
+                </div>
+
+            </div>
+
+
+            <!-- JAVA -->
+            <div class="subject">
+
+                <div class="subject-heading">
+                    <span>Java Programming</span>
+                    <span id="javaValue">0%</span>
+                </div>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value="0"
+                    id="javaSlider"
+                    oninput="updateSubject('java')"
+                >
+
+                <div class="progress">
+                    <div id="javaBar" style="width: 0%"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
